@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ok+ENsK/JwhXbftIdi9xe8iFNECLJcrI1Z9XUCsU19U=' 'sha256-amftDGj+sJ4eg++nnXHhvXVrIfM0JNGDG2ZAQrJanRE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ok+ENsK/JwhXbftIdi9xe8iFNECLJcrI1Z9XUCsU19U=' 'sha256-6zoKvI+Vay6Ms1PZH39HthYfJBPPzv7G1S2SBtXVh3c='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fat Cat · Friend Challenge 1.1</title>
+<title>Fat Cat · Friend Challenge 1.2 RC1</title>
 <link rel="icon" href="data:,">
-<style>*{box-sizing:border-box}
+<style>
+*{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffdb83;--cream:#fff4d4;--mint:#8ff6dc;font:16px/1.46 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:#080e27}
 body{margin:0;min-height:100svh;text-align:center;isolation:isolate;position:relative;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse 580px 780px at 50% 33%,#13455a 0%,#132944 35%,#101a39 63%,#080d24 100%)}
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
@@ -133,6 +134,123 @@ details{border-block:1px solid #58718a;margin:12px auto}
  footer{font-size:.8rem}
 }
 @media(forced-colors:active){button{border:2px solid ButtonText}.wheels span{background:#fff;forced-color-adjust:none}}
+
+/* Friend Challenge 1.2 RC1. Classic keeps the original cabinet and artwork. */
+body{--accent:#8ff6dc;--panel:#101e3e;--line:#6893b4;overflow-wrap:anywhere}
+body[data-color=velvet]{background:radial-gradient(ellipse at 50% 32%,#592454,#301832 55%,#170d23);--accent:#ffc2eb;--panel:#341b37;--line:#b983a8}
+body[data-color=frost]{background:radial-gradient(ellipse at 50% 32%,#11496a,#112954 55%,#08152d);--accent:#a1e8ff;--panel:#0c2540;--line:#76b7cb}
+body[data-color=velvet] #board{background:linear-gradient(175deg,#ffdfb1,#b35a6c 25%,#ffbfce 55%,#af445c 80%,#fff1c4)}
+body[data-color=frost] #board{background:linear-gradient(175deg,#fff,#358bbd 25%,#c8f7ff 55%,#4382bd 80%,#d4ffff);border-color:#c5ffff;box-shadow:0 2px 0 3px #386191,0 7px 0 2px #0d1d49,0 12px 18px #0006}
+main,main>*,.copyblock,fieldset,#actions button{min-width:0}
+main{padding-top:4px}
+.topline{gap:4px;justify-content:space-between;margin:0 0 auto}
+.topline button{padding-inline:6px;min-width:48px;border-radius:10px}
+.pin{letter-spacing:.12em;margin:0;color:var(--accent)}
+#reset:not([hidden]){margin-left:0}
+body:not([data-page=home]) .pin{display:none}
+header{margin:3px auto clamp(12px,2vh,20px)}
+#mascot{width:min(88%,34svh,318px)}
+#board{width:100%}
+body[data-page=play] #mascot{width:min(60%,20svh,188px)}
+body[data-page=finish] #mascot{width:min(52%,16svh,143px)}
+body[data-page=play] #hint{min-height:2.95em}
+#hint,#safety,#margin{line-height:1.42;text-wrap:balance}
+#safety,#recoveryHint{font-size:.9rem;margin:9px 0 0}
+#safety{font-weight:720;color:var(--gold);margin-top:14px}
+.stage{color:var(--accent);margin:0 0 7px;font-size:.88rem;font-weight:780;letter-spacing:.025em}
+#tray{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:14px}
+#tray small{font-size:.8rem}
+#tray strong{font-size:1.125rem}
+#tray .active{box-shadow:inset 0 -3px 0 var(--mint)}
+#call .copyblock{margin:clamp(18px,2.9vh,29px) auto 14px}
+.primary,#actions .primary{background:linear-gradient(#bd3324,#a7271e 58%,#8b2019);color:white;border-color:#ffcd77}
+#spin,.bank{font-size:clamp(1.04rem,4.5vw,1.22rem);letter-spacing:.012em}
+#enter{background:var(--panel);border:1.5px dashed var(--line);color:#fff6dc;margin-top:13px}
+#enter svg{color:var(--accent)}
+#enterText{min-width:0}
+body:not([data-page=home]) #enter{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px;color:#d6eaff;font-size:.925rem;margin-top:8px}
+body[data-page=play] #enter{margin-top:13px}
+body[data-page=play] #enter svg,body[data-page=finish] #enter svg{display:none}
+#actions button[aria-disabled=true]{cursor:wait}
+.primary:hover,.bank:hover{filter:none}
+.primary:hover{border-color:#fff7db}
+.secondary{border-color:#86a4cb}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #071227}
+h2:focus-visible{outline:2px dotted var(--mint);outline-offset:3px}
+button,input,summary,textarea{scroll-margin-block:14px}
+#margin{font-size:.94rem;color:var(--gold);margin:8px 0 9px}
+table{table-layout:fixed}
+th:first-child{width:25%}
+#breakdown td{font-variant-numeric:tabular-nums;color:#fff}
+#breakdown .ahead{background:#093c40;color:var(--mint);font-weight:800}
+#history{text-align:left;margin:12px 0 0}
+#history summary{padding:12px 2px}
+#history ol{padding:0 0 0 1.6em;line-height:1.5;text-align:left}
+#history li{padding-left:4px;margin:8px 0}
+#ticket{position:relative;background:var(--panel);border-color:var(--line);margin-top:12px}
+textarea#out{box-sizing:border-box;display:block;width:100%;min-height:48px;font:700 clamp(1rem,4.3vw,1.16rem)/1.45 Menlo,Consolas,monospace;letter-spacing:.01em;user-select:text;resize:none;border-radius:10px;text-align:center;padding:11px 2px;color:white;word-break:break-all;overflow-wrap:anywhere}
+#code{min-height:48px;font-family:Menlo,Consolas,monospace}
+#code::placeholder{color:#b9cee2;opacity:1}
+#code[aria-invalid=true]{border:2px solid #ffe2ab}
+#copied,#error{overflow-wrap:anywhere}
+#copied{margin-top:16px}
+#instructions{margin:6px auto 12px}
+#copy{min-height:50px}
+#compare{border-color:var(--mint);background:#0c4348}
+#restart{color:var(--mint)}
+footer{font-size:.8125rem;padding-top:clamp(13px,2.4vh,28px)}
+#memory{color:#c6d6ed;font-size:.8rem}
+dialog{max-width:calc(100vw - 20px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;scroll-padding-block:12px}
+.dialogBody{padding:20px clamp(16px,5vw,26px) 22px}
+.dialogBody h2{padding-right:38px}
+#rules .list svg{width:38px;height:38px}
+#rules h3,legend{font-weight:800;color:var(--gold);margin:14px 0 6px}
+#rules ol{padding-left:1.3em;color:#d9e5f6}
+#rules li{margin-bottom:9px}
+#display fieldset{padding:5px 8px 9px;border:1px solid var(--line);margin:0 0 9px;border-radius:12px}
+#display label{min-height:48px;display:flex;align-items:center;gap:10px;font-size:1rem;color:var(--cream);cursor:pointer;padding-inline:4px}
+#display input{margin:0;width:20px;height:20px;flex:none;accent-color:var(--mint)}
+.swatch{width:25px;height:25px;border:2px solid white;border-radius:50%}
+.classic{background:#f0b637}.velvet{background:#c24b84}.frost{background:#51c6e8}
+#motionNote,#display p{font-size:.92rem}
+body[data-still=yes] *,body[data-still=yes] *::before,body[data-still=yes] *::after{animation:none!important;transition:none!important}
+body[data-still=yes] .primary:active,body[data-still=yes] .bank:active{transform:none}
+@media(prefers-reduced-motion:reduce){.primary:active,.bank:active{transform:none}}
+@media(max-height:730px){
+ main{padding-top:1px}header{margin:0 auto 10px}#mascot{width:min(70%,26svh)}
+ body[data-page=play] #mascot,body[data-page=finish] #mascot{width:min(44%,15svh)}
+ #call .copyblock{margin:16px auto 10px}
+ #board{max-width:305px}footer{padding-top:10px}#tray{margin-bottom:10px}
+ #safety{margin-top:12px}#enter{margin-top:9px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #mascot{width:125px}#board{max-width:237px}
+ body[data-page=play] #mascot,body[data-page=finish] #mascot{width:85px}
+ body[data-page=play] #hint{min-height:0}
+ #recoveryHint{margin-top:6px}
+ #tray small{font-size:.75rem}
+}
+@media(max-height:470px) and (orientation:landscape) and (min-width:640px){
+ main{grid-template-columns:minmax(0,30%) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:18px}
+ header{margin:auto}#board{width:208px}
+ .topline{margin:0}footer{margin:0;padding:9px 0;gap:1px 12px}
+ #mascot,body[data-page=play] #mascot,body[data-page=finish] #mascot{width:100%}
+ #call .copyblock{margin:12px 0 9px}
+ #hint{min-height:0!important}#tray{margin-bottom:8px}
+ #tray strong{font-size:1rem}h1{letter-spacing:.065em}
+ #safety{margin-top:10px}.stage{margin-bottom:4px}
+}
+@media(max-width:355px){#enter{font-size:.91rem;padding:10px 6px;gap:6px}.topline button{padding-inline:3px}.topline{font-size:.8125rem}#tray small{font-size:.75rem}}
+@media(max-width:275px){
+ #actions{flex-direction:column}#tray{grid-template-columns:repeat(2,minmax(0,1fr))}.totals{flex-wrap:wrap;gap:6px}
+ .totals div{flex-basis:100%}main{padding-inline:9px}h1{font-size:.73rem;letter-spacing:.04em}h1::before,h1::after{display:none}
+ #breakdown{font-size:.75rem}#out{letter-spacing:0}#enter svg{display:none}
+}
+@media(forced-colors:active){
+ button,input,textarea{border:2px solid ButtonText!important;box-shadow:none!important}
+ :focus-visible{outline:3px solid Highlight!important}
+ #tray .active{outline:2px solid Highlight}
+}
 </style>
 </head>
 <body>
@@ -215,15 +333,26 @@ details{border-block:1px solid #58718a;margin:12px auto}
 </defs></svg>
 
 <main>
- <div class="topline"><button id="help" aria-haspopup="dialog"><span aria-hidden="true">?</span> Rules</button><div class="pin">CASUAL PLAY</div><button id="reset" aria-haspopup="dialog">Clear game</button></div>
+ <nav class="topline" aria-label="Game controls">
+  <button id="help" aria-haspopup="dialog"><span aria-hidden="true">?</span> Rules</button>
+  <span class="pin">Free beta</span>
+  <button id="looks" aria-haspopup="dialog">Display</button>
+  <button id="reset" aria-haspopup="dialog" hidden>Clear game</button>
+ </nav>
  <header>
-  <svg id="mascot" viewBox="0 0 410 207" role="img" aria-label="Fat Cat"><use href="#crest"/></svg>
+  <svg id="mascot" viewBox="0 0 410 207" aria-hidden="true"><use href="#crest"/></svg>
   <h1><span class="sr">Fat Cat </span>Friend Challenge</h1>
  </header>
  <div class="mainarea">
   <p id="storageWarn" role="alert" hidden></p>
   <section id="score" hidden aria-label="Your scores">
-    <div id="tray"><div><small>Hand 1</small><strong>–</strong></div><div><small>Hand 2</small><strong>–</strong></div><div><small>Hand 3</small><strong>–</strong></div><div><small>Banked</small><strong>0</strong></div></div>
+   <p class="stage" id="phase"></p>
+   <div id="tray">
+    <div><small>Hand 1</small><strong>–</strong></div>
+    <div><small>Hand 2</small><strong>–</strong></div>
+    <div><small>Hand 3</small><strong>–</strong></div>
+    <div><small>Banked</small><strong>0</strong></div>
+   </div>
   </section>
   <section id="board" aria-label="Reels">
     <div id="upper"></div>
@@ -234,49 +363,64 @@ details{border-block:1px solid #58718a;margin:12px auto}
     </div>
     <div id="lower"></div>
   </section>
-  <section id="call">
-    <div class="copyblock">
-     <h2 id="headline" tabindex="-1">Can your friend beat you?</h2>
-     <p id="hint">Play three hands, then send a code.<br>Your friend plays the same reels later.</p>
-    </div>
-    <div id="actions">
-     <button class="primary" id="spin">Spin to start</button>
-     <button class="bank" id="bank" hidden>Bank</button>
-    </div>
-    <button id="enter" class="secondary" aria-haspopup="dialog"><svg width="24" height="20" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3H26V8A3 3 0 0 0 26 14V19H2V14A3 3 0 0 0 2 8Z"/><path d="M17 4V18" stroke-dasharray="3 2"/></svg>Enter a challenge code</button>
+
+  <section id="call" aria-labelledby="headline">
+   <div class="copyblock">
+    <h2 id="headline" tabindex="-1">Can your friend beat you?</h2>
+    <p id="hint">Bank points or risk another spin. Play three hands, then send a code. Your friend gets the same reels.</p>
+   </div>
+   <div id="actions">
+    <button class="primary" id="spin">Spin to start</button>
+    <button class="bank" id="bank" hidden>Bank</button>
+   </div>
+   <p id="safety">First spin safe · High score wins</p>
   </section>
-  <section id="summary" hidden>
-    <h2 tabindex="-1" id="verdict"></h2>
-    <div class="totals"><div>You<strong id="myTotal"></strong></div><span id="vs">vs</span><div id="otherHalf">Friend<strong id="theirTotal"></strong></div></div>
-    <table id="breakdown"><thead><tr><th>Hand</th><th>1</th><th>2</th><th>3</th></tr></thead>
-     <tbody><tr id="me"><th>You</th><td></td><td></td><td></td></tr>
-     <tr id="them"><th>Friend</th><td></td><td></td><td></td></tr></tbody>
-    </table>
-    <div id="ticket">
-      <label id="labelOut" for="out"></label>
-      <input id="out" readonly spellcheck="false" autocomplete="off" aria-describedby="instructions">
-      <p id="instructions"></p>
-      <button class="primary" id="copy">Copy code</button>
-      <p role="status" id="copied"></p>
-    </div>
-    <button id="compare" class="secondary" aria-haspopup="dialog">Enter their result</button>
-    <button id="restart" class="secondary" aria-haspopup="dialog">New challenge</button>
+  <section id="summary" hidden aria-labelledby="verdict">
+   <p id="statusLine" class="stage"></p>
+   <h2 tabindex="-1" id="verdict"></h2>
+   <div class="totals"><div>You<strong id="myTotal"></strong></div><span id="vs">vs</span><div id="otherHalf">Friend<strong id="theirTotal"></strong></div></div>
+   <p id="margin"></p>
+   <table id="breakdown">
+    <caption class="sr">Points by hand</caption>
+    <thead><tr><th scope="col">Hand</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+    <tbody>
+     <tr id="me"><th scope="row">You</th><td></td><td></td><td></td></tr>
+     <tr id="them"><th scope="row">Friend</th><td></td><td></td><td></td></tr>
+    </tbody>
+   </table>
+   <div id="ticket">
+    <label id="labelOut" for="out"></label>
+    <textarea rows="1" id="out" readonly spellcheck="false" autocomplete="off" aria-describedby="instructions"></textarea>
+    <p id="instructions"></p>
+    <button class="primary" id="copy">Copy code</button>
+    <p role="status" id="copied"></p>
+   </div>
+   <button id="compare" class="secondary" aria-haspopup="dialog">Enter their result · FR1</button>
+   <button id="restart" class="secondary" aria-haspopup="dialog">Start a rematch</button>
+   <details id="history">
+    <summary>How the hands played out</summary>
+    <ol id="decisions"></ol>
+   </details>
   </section>
+  <div id="joinArea">
+   <button id="enter" class="secondary" aria-haspopup="dialog"><svg width="24" height="20" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3H26V8A3 3 0 0 0 26 14V19H2V14A3 3 0 0 0 2 8Z"/><path d="M17 4V18" stroke-dasharray="3 2"/></svg><span id="enterText">Enter a challenge code · FC1</span></button>
+   <p id="recoveryHint">Join a friend or recover your score.</p>
+  </div>
   <section id="problem" hidden>
    <h2>Can’t read this game</h2>
-   <p>The saved game is incomplete or incompatible. Clear this game to start again.</p>
-   <button class="secondary" id="trouble">Clear saved game</button>
+   <p>We left the save untouched. If it came from another version, try that version first. Clearing it will remove your progress.</p>
+   <button class="secondary" id="trouble" aria-haspopup="dialog">Clear saved game</button>
   </section>
-  <div role="status" class="sr" id="spoken"></div>
+  <div role="status" aria-atomic="true" class="sr" id="spoken"></div>
  </div>
- <footer><strong>Asynchronous · Share codes yourself</strong><span>Not live multiplayer, ranked or private.</span><span id="memory">Saved in this browser · No account</span></footer>
+ <footer><strong>Play at different times · Share codes yourself</strong><span>Codes are public and replayable. No ranking.</span><span id="memory">One save in this browser · Use one tab</span></footer>
 </main>
-
 <dialog id="rules" aria-labelledby="rTitle">
  <div class="dialogBody">
   <button class="close" aria-label="Close rules">×</button>
   <h2 id="rTitle" tabindex="-1" autofocus>How to play</h2>
-  <p><b>Highest total over three hands wins.</b> The first spin of each hand is safe. Bank the points or risk another spin. Three paws wipe this hand unless shielded. At 100 or more you bank automatically. There’s no timer.</p>
+  <p><b>Highest total over three hands wins.</b> The first spin of each hand is safe. There’s no timer. At 100 or more, the hand locks automatically. Ties stand.</p>
+  <p><b>Bank</b> to keep your hand and move on. <b>Risk it</b> to spin again. Without a shield, three paws wipe this hand about 1 time in 4. Your earlier hands stay safe.</p>
   <details><summary>Symbols and chances</summary>
    <div class="list">
     <p>Three different symbols add 10. A pair adds 20. Triples give these bonuses.</p>
@@ -288,12 +432,34 @@ details{border-block:1px solid #58718a;margin:12px auto}
     <div><svg><use href="#paw"/></svg>Paws occur on about 1 in 4 extra spins. A shield turns them into 20 points.</div>
    </div>
   </details>
-  <p><b>Play at different times.</b> Finish three hands. Copy the FC1 code and send it yourself. Your friend opens this same game in another browser, taps Enter a challenge code and plays. Both sides get identical reels per hand. Ties stand.</p>
-  <p><b>Compare.</b> Your friend sends the FR1 result back. Tap Enter their result in the original browser. If you lost your saved game, enter your original FC1 and choose the recovery option.</p>
-  <p><b>Casual and public to code holders.</b> Codes carry reel and stopping choices. Anyone can read, replay or remake them. No identity check or ranking. Nothing is sent automatically. Share codes only, never personal information.</p>
-  <p><b>One game at a time.</b> Progress stays in this browser until replaced or cleared, subject to browser storage limits. Use one tab. Clear game removes this game’s local save. Messages and clipboard copies are separate.</p>
+
+  <h3>Challenge a friend</h3>
+  <ol>
+   <li>Play three hands. Keep the FC1 challenge code and send it yourself with the same game or link.</li>
+   <li>Your friend enters FC1 before spinning, plays the same reels and sends back an FR1 result.</li>
+   <li>In your original browser, choose <b>Enter their result</b>. Paste FR1 to compare.</li>
+  </ol>
+  <p><b>Lost the original score?</b> Enter the FC1 you sent and choose <b>Recover my score</b>. Then enter FR1. A rematch uses fresh reels and a new code.</p>
+  <p><b>Keep personal details out.</b> Anyone with a code can read, replay or remake it. There’s no account, ranking or identity check. Nothing is sent automatically.</p>
+  <p><b>One save per browser.</b> Use one tab. Progress stays until replaced, cleared or removed by your browser. Private browsing and local files can lose saves. Clearing a game leaves clipboard and message copies intact.</p>
   <button class="secondary dismiss">Got it</button>
-  <small>Fat Cat · Friend Challenge · 1.1</small>
+  <small>Fat Cat · Friend Challenge · 1.2 RC1</small>
+ </div>
+</dialog>
+<dialog id="display" aria-labelledby="displayTitle">
+ <div class="dialogBody">
+  <button class="close" aria-label="Close display settings">×</button>
+  <h2 id="displayTitle" tabindex="-1" autofocus>Display</h2>
+  <fieldset>
+   <legend>Cabinet color</legend>
+   <label><input type="radio" name="color" value="classic" checked><i class="swatch classic"></i>Classic</label>
+   <label><input type="radio" name="color" value="velvet"><i class="swatch velvet"></i>Velvet</label>
+   <label><input type="radio" name="color" value="frost"><i class="swatch frost"></i>Frost</label>
+  </fieldset>
+  <label><input type="checkbox" id="still">Turn off reel motion</label>
+  <p id="motionNote">Your device’s reduced motion setting always takes priority.</p>
+  <p>Free for this tab until reload. These settings never change the reels or scores.</p>
+  <button class="secondary dismiss">Done</button>
  </div>
 </dialog>
 <dialog id="inputBox" aria-labelledby="codeTitle">
@@ -302,30 +468,29 @@ details{border-block:1px solid #58718a;margin:12px auto}
   <h2 id="codeTitle">Enter a code</h2>
   <p id="codeText"></p>
   <label for="code" id="codeLabel"></label>
-  <input type="text" id="code" maxlength="128" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" aria-describedby="codeText error">
+  <input type="text" id="code" maxlength="129" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" aria-describedby="codeText error" autofocus>
   <p id="error" role="alert"></p>
   <button class="primary" id="submit">Check code</button>
  </div>
 </dialog>
-<dialog id="acceptBox" aria-labelledby="acceptTitle">
+<dialog id="acceptBox" aria-labelledby="acceptTitle" aria-describedby="acceptText">
  <div class="dialogBody">
   <button class="close" aria-label="Close challenge">×</button>
   <h2 id="acceptTitle" tabindex="-1" autofocus>Challenge ready</h2>
-  <p>Play three hands. You’ll see your friend’s score at the end. Send your result back yourself.</p>
+  <p id="acceptText">Got this code from a friend? Play three hands, then send your FR1 result back. Their score stays hidden until you finish.</p>
   <button id="join" class="primary">Play challenge</button>
   <button id="recover" class="secondary">I sent this · Recover my score</button>
  </div>
 </dialog>
-<dialog id="clearBox" aria-labelledby="clearTitle">
+<dialog id="clearBox" aria-labelledby="clearTitle" aria-describedby="clearText">
  <div class="dialogBody">
   <h2 id="clearTitle">Clear this game?</h2>
-  <p>Progress and saved codes in this browser will be removed. Save a copy of any code you still need. Codes already shared will still work.</p>
-  <button autofocus class="secondary dismiss">Keep playing</button>
+  <p id="clearText"></p>
+  <button autofocus class="secondary dismiss" id="cancel">Keep this game</button>
   <button class="danger" id="erase">Clear game</button>
  </div>
 </dialog>
 <noscript>This game needs JavaScript. Open the downloaded HTML file in a browser that allows scripts.</noscript>
-
 <script id="engine">// FC1 / FR1. These rules and the sequence of draws are fixed for code version 1.
 const FC = (() => {
   'use strict';
@@ -489,36 +654,75 @@ const FC = (() => {
    }
    return s;
  }
+ // The only persistent value is the exact v1.1 save. Display preferences live in this page.
+ let snapshot, temporary=false, pending=null, opener=null, cooldown=0;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||$('still').checked;
  function warn(message){
    text('storageWarn',message);show('storageWarn',!!message);
-   text('memory',message?'Local save unavailable · Keep a copy of your code':'Saved in this browser · No account');
+   text('memory',message?'Save unavailable · Keep a copy of your code':'One save in this browser · Use one tab');
  }
  function load(){
    let raw;
    try{raw=localStorage.getItem(KEY)}
-   catch{warn('Temporary game. Reloading or closing this tab can lose progress.');return}
+   catch{temporary=true;warn('Temporary game. Reloading or closing this tab can lose progress.');return false}
+   snapshot=raw;temporary=false;warn('');
    try{game=readState(raw);broken=false}
-   catch{broken=true;game=null}
+   catch{game=null;broken=true}
+   return true;
  }
  function save(){
+   if(temporary)return;
+   const next=game?JSON.stringify(game):null;
    try{
-     if(game)localStorage.setItem(KEY,JSON.stringify(game));
-     else localStorage.removeItem(KEY);
-     warn('');
+     if(next===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,next);
+     snapshot=next;warn('');
    }catch{
-     warn(game?'Progress is temporary. Reloading can lose it or restore an older game. Keep your code.':'The game was cleared on screen. Browser storage is unavailable, so an older save may remain.');
+     temporary=true;
+     warn(game?'Progress is temporary. Reloading can restore an older game. Keep your code.':'Cleared on screen only. An older save may remain in this browser.');
    }
  }
  function say(message){text('spoken',message)}
- function modal(id){$(id).showModal()}
+ function modal(id,from){
+   if(from)opener=from;
+   const d=$(id);d.showModal();d.scrollTop=0;
+   const first=d.querySelector('[autofocus]');
+   if(first)first.focus();
+ }
+ function cancelDialog(d){
+   d.close();pending=null;ready=null;
+   $('code').value='';text('error','');
+   if(opener&&!$(opener).hidden)$(opener).focus();
+   opener=null;
+ }
+ function resetLock(){
+   clearTimeout(cooldown);warming=false;
+   for(const id of ['spin','bank'])$(id).removeAttribute('aria-disabled');
+ }
+ function sync(){
+   if(temporary||!load())return;
+   const previous=document.activeElement;
+   for(const d of document.querySelectorAll('dialog[open]'))d.close();
+   pending=null;ready=null;opener=null;$('code').value='';
+   resetLock();render();
+   if(previous&&previous!==document.body)$(broken?'trouble':game?.plays.length===3?'verdict':'spin').focus();
+   say('Game updated in another tab. Check your progress before continuing.');
+ }
+ // A pending action from an older tab must not overwrite a more recent save.
+ function current(){
+   if(temporary)return true;
+   try{if(localStorage.getItem(KEY)!==snapshot){sync();return false}}
+   catch{temporary=true;warn('Storage is unavailable. Progress is temporary. Keep your code before closing.')}
+   return true;
+ }
  function scores(){
-   const complete=points(game.plays);
-   const k=complete.length;
+   const complete=points(game.plays), k=complete.length, banked=sum(complete);
    const h=FC.hand(game.seed,k,game.n);
+   const stage=(game.opp?'Playing a friend':'Your challenge')+' · Hand '+(k+1)+' of 3';
+   text('phase',stage);
    for(const [i,el] of Array.from($('tray').children).entries()){
      el.classList.toggle('active',k===i);
      if(k===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
-     el.lastElementChild.textContent=i===3?sum(complete):i<k?complete[i]:i===k?h.score:'–';
+     el.lastElementChild.textContent=i===3?banked:i<k?complete[i]:i===k?h.score:'–';
    }
    const label=h.tiles.map(t=>symbols[t]).join(', ');
    $('wheels').setAttribute('aria-label',game.n?label:'Reels ready');
@@ -526,56 +730,95 @@ const FC = (() => {
    let line,detail,button;
    show('bank',!!game.n&&!h.done);
    if(!game.n){
-     line=k?'Hand '+(k+1)+' of 3':'Your turn';
-     detail=(k?'You scored '+complete[k-1]+' on hand '+k+'. Your banked total is '+sum(complete)+'. ':'Same reels as your friend. ')+'First spin is safe.';
+     line=k?'Hand '+k+' banked · '+complete[k-1]:'Your turn';
+     if(k&&complete[k-1]===0)line='Hand '+k+' ended · 0 points';
+     detail='First spin is safe. '+(game.opp?'Your friend’s total stays hidden.':'Bank or risk it. At 100, you bank automatically.');
      button='Spin hand '+(k+1);
-   }else{
+   }else if(h.done){
      line=h.bust?'Three paws!':names[h.kind]+'  +'+h.gain;
-     if(h.done){
-       detail=h.bust?'This hand scores zero. Earlier hands are safe.':h.score+' points! This hand banks automatically.';
-       button=k===2?'See score':'Next hand';
-     }else{
-       detail=h.shield?'Shield on. Paws add 20 on your next spin.':'Bank '+h.score+' or risk it. About 1 in 4 extra spins bust.';
-       button='Risk it';
-       text('bank','Bank '+h.score);
-     }
+     detail=h.bust?'You lost '+(-h.gain)+' points. This hand scores zero.'+(k?' Earlier hands are safe.':''):
+       h.score+' points locked. Your total is now '+(banked+h.score)+'.';
+     button=k===2?'See score':'Next hand';
+   }else{
+     line=names[h.kind]+'  +'+h.gain;
+     detail=h.shield?'Shield on. Three paws add 20 instead of wiping this hand on your next spin.':
+       'Keep '+h.score+' or spin again. Three paws wipe this hand about 1 time in 4.';
+     button=h.shield?'Safe spin':'Risk it';
+     text('bank','Bank '+h.score);
    }
    text('headline',line);text('hint',detail);text('spin',button);
-   if(!game.n&&k)say(line+'. '+detail);
-   else say('Hand '+(k+1)+' of 3. '+(game.n?label+'. ':'')+line+'. '+detail+' Banked total '+sum(complete)+'.');
+   say(stage+'. '+(game.n?label+'. ':'')+line+(h.bust?' ':'. ')+detail+' Current hand '+h.score+'. Earlier hands '+banked+'.');
+ }
+ function description(n,i){
+   const h=FC.hand(game.seed,i,n);
+   return (h.bust?'lost the hand':h.done?'locked '+h.score:'banked '+h.score)+' after '+n+(n===1?' spin':' spins');
+ }
+ function sizeCode(){
+   const out=$('out');
+   if(!out.value||$('ticket').hidden)return;
+   out.style.height='auto';
+   out.style.height=Math.max(48,out.scrollHeight+2)+'px';
  }
  function finish(){
    const guest=game.opp!==null,opponent=game.opp||game.result;
-   const own=points(game.plays);
-   const vs=opponent?points(opponent):null;
+   const own=points(game.plays),vs=opponent?points(opponent):null;
    const total=sum(own),other=vs?sum(vs):0;
    const verdict=!vs?'Your score is in!':total===other?'It’s a tie!':total>other?'You win!':'Your friend wins!';
+   text('statusLine',guest?'Send your result':vs?'Final comparison':'Challenge ready');
    text('verdict',verdict);text('myTotal',total);text('theirTotal',vs?other:'');
-   for(const id of ['them','otherHalf','vs'])show(id,!!vs);
-   $('me').querySelectorAll('td').forEach((el,i)=>el.textContent=own[i]);
-   $('them').querySelectorAll('td').forEach((el,i)=>el.textContent=vs?vs[i]:'');
+   for(const id of ['them','otherHalf','vs','margin'])show(id,!!vs);
+   const differences=vs?own.map((v,i)=>v-vs[i]):[];
+   const changed=differences.filter(d=>d!==0);
+   let margin='';
+   if(vs){
+     if(!changed.length)margin='All three hand scores matched.';
+     else if(total===other)margin='Different hands, same total. Ties stand.';
+     else if(changed.length===1)margin='Hand '+(differences.findIndex(d=>d!==0)+1)+' decided it by '+Math.abs(total-other)+' points.';
+     else margin=(total>other?'You won':'Your friend won')+' by '+Math.abs(total-other)+' points.';
+   }
+   text('margin',margin);
+   for(const [id,scores] of [['me',own],['them',vs]]){
+     $(id).querySelectorAll('td').forEach((el,i)=>{
+       el.textContent=scores?scores[i]:'';
+       el.classList.toggle('ahead',!!vs&&(id==='me'?differences[i]>0:differences[i]<0));
+     });
+   }
+   $('history').open=false;
+   $('decisions').textContent='';
+   game.plays.forEach((n,i)=>{
+     const row=document.createElement('li');
+     row.textContent='You '+description(n,i)+'.'+(vs?' Friend '+description(opponent[i],i)+'.':'');
+     $('decisions').appendChild(row);
+   });
    show('compare',!vs);show('restart',!!vs);show('ticket',guest||!vs);
    $('out').value=guest?FC.encode(game.seed,game.opp,game.plays):!vs?FC.encode(game.seed,game.plays):'';
    text('labelOut',guest?'Result code · FR1':'Challenge code · FC1');
-   text('instructions',guest?'Send this code back so your friend can compare scores.':'Send this to a friend with the same game. Keep this code until their result comes back.');
+   text('instructions',guest?'Send FR1 back. Your friend chooses “Enter their result” to compare.':
+     'Keep FC1 for recovery. Send it with the game or link. Your friend enters it before spinning, then sends back FR1.');
    text('copy',guest?'Copy result code':'Copy challenge code');
-   text('copied','');
-   say(verdict+' You scored '+total+'. '+(vs?'Your friend scored '+other+'. ':'')+(guest||!vs?$('instructions').textContent:''));
+   text('copied','');sizeCode();
+   say(verdict+' You scored '+total+'. '+(vs?'Your friend scored '+other+'. '+margin+' ':'')+(guest||!vs?$('instructions').textContent:''));
  }
  function render(){
    const place=broken?'error':!game?'home':game.plays.length===3?'finish':'play';
    document.body.dataset.page=place;
-   show('reset',place!=='home');
-   show('problem',broken);show('score',place==='play');show('summary',place==='finish');
+   show('reset',place!=='home');show('problem',broken);
+   show('score',place==='play');show('summary',place==='finish');
    for(const id of ['board','call'])show(id,place==='play'||place==='home');
-   show('enter',place==='home');show('bank',false);
+   show('bank',false);show('joinArea',!broken);
+   for(const id of ['safety','recoveryHint'])show(id,place==='home');
+   text('enterText',place==='home'?'Enter a challenge code · FC1':'Switch games with an FC1 code');
    $('wheels').classList.remove('roll');$('board').classList.remove('win');
-   if(place!=='finish'){$('out').value='';text('copied','')}
+   if(place!=='finish'){
+     $('out').value='';text('copied','');text('decisions','');
+     for(const id of ['me','them'])$(id).querySelectorAll('td').forEach(el=>el.textContent='');
+     for(const id of ['myTotal','theirTotal','verdict','margin','statusLine'])text(id,'');
+   }
    if(place==='play')scores();
    if(place==='finish')finish();
    if(place==='home'){
      text('headline','Can your friend beat you?');
-     text('hint','Play three hands, then send a code. Your friend plays the same reels later.');
+     text('hint','Bank points or risk another spin. Play three hands, then send a code. Your friend gets the same reels.');
      text('spin','Spin to start');
      $('wheels').querySelectorAll('use').forEach((el,i)=>el.setAttribute('href','#'+['cherry','bell','diamond'][i]));
      $('wheels').setAttribute('aria-label','Cherries, bell, diamond');
@@ -583,90 +826,114 @@ const FC = (() => {
  }
  function commit(){save();render()}
  function complete(){
-   game.plays.push(game.n);game.n=0;
-   commit();
-   if(game.plays.length===3)$('verdict').focus();else $('spin').focus({preventScroll:true});
+   game.plays.push(game.n);game.n=0;commit();
+   if(game.plays.length===3)$('verdict').focus();else $('spin').focus();
  }
+ function fresh(){
+   const a=new Uint32Array(1);
+   crypto.getRandomValues(a);return empty(a[0]);
+ }
+ function busy(){return broken||warming||document.querySelector('dialog[open]')||!current()}
  function advance(){
-   if(broken||warming||document.querySelector('dialog[open]'))return;
-   if(!game){
-     const a=new Uint32Array(1);
-     crypto.getRandomValues(a);game=empty(a[0]);
-   }
+   if(busy())return;
+   if(!game)game=fresh();
    if(game.plays.length>=3)return;
    if(FC.hand(game.seed,game.plays.length,game.n).done){complete();return}
    game.n++;
    const h=FC.hand(game.seed,game.plays.length,game.n);
    commit();
-   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   if(!reduced){
+   const quiet=reduced();
+   if(!quiet){
      void $('wheels').offsetWidth;
      $('wheels').classList.add('roll');
      if(h.gain>=50)$('board').classList.add('win');
    }
    warming=true;
    for(const id of ['spin','bank'])$(id).setAttribute('aria-disabled','true');
-   setTimeout(()=>{
-     warming=false;
-     for(const id of ['spin','bank'])$(id).removeAttribute('aria-disabled');
-   },reduced?160:455);
+   cooldown=setTimeout(resetLock,quiet?160:455);
  }
  on('spin',advance);
  on('bank',()=>{
-   if(warming||broken||!game||game.plays.length>=3||!game.n||FC.hand(game.seed,game.plays.length,game.n).done)return;
+   if(busy()||!game||game.plays.length>=3||!game.n||FC.hand(game.seed,game.plays.length,game.n).done)return;
    complete();
  });
  function promptCode(result){
+   if(broken||!current())return;
    matching=result;
-   text('codeTitle',result?'Enter their result':'Play a friend');
-   text('codeText',result?'Paste the FR1 code your friend sent back for this challenge.':'Paste an FC1 code. Only enter a game code, never personal details.');
-   text('codeLabel',result?'Result code':'Challenge code');
+   text('codeTitle',result?'Enter their result':'Enter a challenge');
+   text('codeText',result?'Paste the FR1 your friend sent back for this game.':
+     'Paste only the FC1 code. Leave out names and links.'+(game?' Checking a code keeps your current game.':''));
+   text('codeLabel',result?'Result code · FR1':'Challenge code · FC1');
    text('submit',result?'Compare scores':'Check challenge');
    $('code').placeholder=result?'FR1-XXXX-XXXX-XXXXX':'FC1-XXXX-XXXX-XXX';
    $('code').value='';text('error','');$('code').removeAttribute('aria-invalid');
-   modal('inputBox');$('code').focus();
+   modal('inputBox',result?'compare':'enter');
  }
  function reject(message){
    text('error',message);$('code').setAttribute('aria-invalid','true');$('code').focus();$('code').select();
  }
  function check(){
+   if(!$('inputBox').open||!current())return;
+   const raw=$('code').value;
+   if(!raw.trim())return reject('Enter the '+(matching?'FR1 result':'FC1 challenge')+' code first.');
    let decoded;
-   try{decoded=FC.decode($('code').value)}
-   catch{return reject('Code not recognized. Check the letters, digits and dashes, then try again.')}
+   try{decoded=FC.decode(raw)}
+   catch{return reject('Code not recognized. Copy the full code with its dashes. Leave out message text and links.')}
    if(matching){
      if(!decoded.guest)return reject('That’s a challenge. Ask for the FR1 result code.');
      if(!game||game.opp||game.result||game.plays.length!==3||game.seed!==decoded.seed||game.plays.some((v,i)=>v!==decoded.host[i]))return reject('This result belongs to a different challenge. Your score is unchanged.');
      game.result=decoded.guest;
-     $('inputBox').close();
+     $('code').value='';$('inputBox').close();opener=null;
      commit();$('verdict').focus();
    }else{
-     if(decoded.guest)return reject('This is a result. Open your original FC1 code first, then recover your score.');
-     ready=decoded;$('inputBox').close();modal('acceptBox');
+     if(decoded.guest)return reject('That’s a result. Use “Enter their result” on the original score, or recover it with your saved FC1 first.');
+     ready=decoded;$('code').value='';$('inputBox').close();modal('acceptBox');
    }
  }
+ function replace(next){
+   resetLock();game=next;broken=false;ready=null;pending=null;opener=null;
+   $('code').value='';text('spoken','');
+   commit();
+   $(game?.plays.length===3?'verdict':'spin').focus();
+ }
+ function confirmChange(kind,next,from){
+   const clearing=kind==='clear',again=kind==='again';
+   pending={kind,next};
+   text('clearTitle',clearing?'Clear this game?':again?'Start a rematch?':'Replace this game?');
+   const warning=clearing?'This removes your local progress.':again?'Fresh reels will replace this result. You play first and send a new FC1.':
+     'This will replace your current save with '+(kind==='recover'?'the recovered score.':'your friend’s challenge.');
+   const reminder=game?.plays.length===3&&game.opp?' Keep your FR1 reply first.':game?.plays.length===3&&!game.result?' Keep your FC1 for recovery.':'';
+   text('clearText',warning+reminder+' You can’t undo this. Shared copies still work.');
+   text('erase',clearing?'Clear game':again?'Replace and start':'Replace my game');
+   modal('clearBox',from);
+ }
  function take(recover){
-   if(!ready||game||broken)return;
-   game=empty(ready.seed);
-   if(recover)game.plays=ready.host;
-   else game.opp=ready.host;
-   ready=null;$('acceptBox').close();commit();
-   if(recover)$('verdict').focus();else $('spin').focus();
+   if(!ready||broken||!current())return;
+   const next=empty(ready.seed);
+   if(recover)next.plays=ready.host;else next.opp=ready.host;
+   ready=null;$('acceptBox').close();
+   if(game)confirmChange(recover?'recover':'join',next,'enter');else replace(next);
  }
  on('enter',()=>promptCode(false));on('compare',()=>promptCode(true));
  on('submit',check);
+ $('code').addEventListener('input',()=>{text('error','');$('code').removeAttribute('aria-invalid')});
  $('code').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat&&!e.isComposing){e.preventDefault();check()}});
- $('inputBox').addEventListener('close',()=>{$('code').value='';text('error','')});
- $('acceptBox').addEventListener('close',()=>{ready=null});
  on('join',()=>take(false));on('recover',()=>take(true));
- on('help',()=>modal('rules'));
- for(const b of document.querySelectorAll('.close,.dismiss'))b.addEventListener('click',()=>b.closest('dialog').close());
- for(const id of ['reset','restart','trouble'])on(id,()=>modal('clearBox'));
+ on('help',()=>modal('rules','help'));on('looks',()=>modal('display','looks'));
+ for(const b of document.querySelectorAll('.close,.dismiss'))b.addEventListener('click',()=>cancelDialog(b.closest('dialog')));
+ for(const d of document.querySelectorAll('dialog')){
+   d.addEventListener('cancel',e=>{e.preventDefault();cancelDialog(d)});
+ }
+ // A held Enter key must not silently risk another spin or accept a later confirmation.
+ document.addEventListener('keydown',e=>{
+   if(e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target.tagName==='BUTTON')e.preventDefault();
+ });
+ for(const id of ['reset','trouble'])on(id,()=>{if(current())confirmChange('clear',null,id)});
+ on('restart',()=>{if(current())confirmChange('again',null,'restart')});
  on('erase',()=>{
-   $('clearBox').close();game=null;broken=false;ready=null;
-   $('code').value='';$('out').value='';text('spoken','');
-   for(const id of ['me','them'])$(id).querySelectorAll('td').forEach(el=>el.textContent='');
-   for(const id of ['myTotal','theirTotal','verdict','copied'])text(id,'');
-   commit();$('spin').focus();
+   if(!$('clearBox').open||!pending||!current())return;
+   const next=pending.kind==='again'?fresh():pending.next;
+   $('clearBox').close();replace(next);
  });
  on('out',()=>$('out').select());
  on('copy',async()=>{
@@ -676,17 +943,27 @@ const FC = (() => {
      await navigator.clipboard.writeText(v);
      if($('out').value===v)text('copied','Copied. Paste it into your own message.');
    }catch{
-     if($('out').value!==v)return;
+     if($('out').value!==v||document.querySelector('dialog[open]'))return;
      $('out').focus();$('out').select();
-     text('copied','Code selected. Use your device’s Copy command.');
+     text('copied','Code selected. Use Copy on your device or press Ctrl+C or ⌘C.');
    }
  });
+ for(const radio of document.querySelectorAll('input[name=color]')){
+   radio.addEventListener('change',()=>{if(radio.checked)document.body.dataset.color=radio.value});
+ }
+ $('still').addEventListener('change',()=>{
+   document.body.dataset.still=$('still').checked?'yes':'no';
+   $('wheels').classList.remove('roll');$('board').classList.remove('win');
+ });
+ window.addEventListener('resize',sizeCode);
+ if(typeof ResizeObserver==='function')new ResizeObserver(sizeCode).observe($('instructions'));
  window.addEventListener('storage',e=>{
    if(e.key!==KEY&&e.key!==null)return;
-   for(const d of document.querySelectorAll('dialog[open]'))d.close();
-   ready=null;load();render();say('Game updated in another tab.');
+   if(temporary){warn('Another tab changed the save. This game remains temporary. Keep a copy of your code.');return}
+   sync();
  });
  window.addEventListener('pagehide',()=>{$('code').value=''});
+ window.addEventListener('pageshow',e=>{if(e.persisted)current()});
  load();render();
 })();
 </script>
