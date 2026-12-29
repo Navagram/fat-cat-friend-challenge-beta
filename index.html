@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ok+ENsK/JwhXbftIdi9xe8iFNECLJcrI1Z9XUCsU19U=' 'sha256-6zoKvI+Vay6Ms1PZH39HthYfJBPPzv7G1S2SBtXVh3c='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ok+ENsK/JwhXbftIdi9xe8iFNECLJcrI1Z9XUCsU19U=' 'sha256-gORbMs9MNL9Bt96f+0o0xSfeg9hp2xhwbzpyQlkZRLA='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fat Cat · Friend Challenge 1.2 RC1</title>
+<title>Fat Cat · Friend Challenge 1.2 RC2</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -135,7 +135,7 @@ details{border-block:1px solid #58718a;margin:12px auto}
 }
 @media(forced-colors:active){button{border:2px solid ButtonText}.wheels span{background:#fff;forced-color-adjust:none}}
 
-/* Friend Challenge 1.2 RC1. Classic keeps the original cabinet and artwork. */
+/* Friend Challenge 1.2 RC2. Classic keeps the original cabinet and artwork. */
 body{--accent:#8ff6dc;--panel:#101e3e;--line:#6893b4;overflow-wrap:anywhere}
 body[data-color=velvet]{background:radial-gradient(ellipse at 50% 32%,#592454,#301832 55%,#170d23);--accent:#ffc2eb;--panel:#341b37;--line:#b983a8}
 body[data-color=frost]{background:radial-gradient(ellipse at 50% 32%,#11496a,#112954 55%,#08152d);--accent:#a1e8ff;--panel:#0c2540;--line:#76b7cb}
@@ -443,7 +443,7 @@ body[data-still=yes] .primary:active,body[data-still=yes] .bank:active{transform
   <p><b>Keep personal details out.</b> Anyone with a code can read, replay or remake it. There’s no account, ranking or identity check. Nothing is sent automatically.</p>
   <p><b>One save per browser.</b> Use one tab. Progress stays until replaced, cleared or removed by your browser. Private browsing and local files can lose saves. Clearing a game leaves clipboard and message copies intact.</p>
   <button class="secondary dismiss">Got it</button>
-  <small>Fat Cat · Friend Challenge · 1.2 RC1</small>
+  <small>Fat Cat · Friend Challenge · 1.2 RC2</small>
  </div>
 </dialog>
 <dialog id="display" aria-labelledby="displayTitle">
@@ -715,8 +715,12 @@ const FC = (() => {
    return true;
  }
  function scores(){
-   const complete=points(game.plays), k=complete.length, banked=sum(complete);
+   const complete=points(game.plays), k=complete.length;
    const h=FC.hand(game.seed,k,game.n);
+   // Before Next hand or See score the locked hand still lives in game.n.
+   // Once advanced, it appears in game.plays and the next hand starts at zero.
+   const locked=h.done&&!h.bust;
+   const banked=sum(complete)+(locked?h.score:0);
    const stage=(game.opp?'Playing a friend':'Your challenge')+' · Hand '+(k+1)+' of 3';
    text('phase',stage);
    for(const [i,el] of Array.from($('tray').children).entries()){
@@ -737,7 +741,7 @@ const FC = (() => {
    }else if(h.done){
      line=h.bust?'Three paws!':names[h.kind]+'  +'+h.gain;
      detail=h.bust?'You lost '+(-h.gain)+' points. This hand scores zero.'+(k?' Earlier hands are safe.':''):
-       h.score+' points locked. Your total is now '+(banked+h.score)+'.';
+       h.score+' points locked. Your banked total is '+banked+'.';
      button=k===2?'See score':'Next hand';
    }else{
      line=names[h.kind]+'  +'+h.gain;
@@ -747,7 +751,8 @@ const FC = (() => {
      text('bank','Bank '+h.score);
    }
    text('headline',line);text('hint',detail);text('spin',button);
-   say(stage+'. '+(game.n?label+'. ':'')+line+(h.bust?' ':'. ')+detail+' Current hand '+h.score+'. Earlier hands '+banked+'.');
+   const totals=locked?'':' Current hand '+h.score+'. Banked total '+banked+'.';
+   say(stage+'. '+(game.n?label+'. ':'')+line+(h.bust?' ':'. ')+detail+totals);
  }
  function description(n,i){
    const h=FC.hand(game.seed,i,n);
