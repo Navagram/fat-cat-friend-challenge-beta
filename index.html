@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ok+ENsK/JwhXbftIdi9xe8iFNECLJcrI1Z9XUCsU19U=' 'sha256-amftDGj+sJ4eg++nnXHhvXVrIfM0JNGDG2ZAQrJanRE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fat Cat · Friend Challenge 1.1</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb83;--cream:#fff4d4;--mint:#8ff6dc;font:16px/1.46 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:#080e27}
+body{margin:0;min-height:100svh;text-align:center;isolation:isolate;position:relative;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse 580px 780px at 50% 33%,#13455a 0%,#132944 35%,#101a39 63%,#080d24 100%)}
+body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+body:before{background:repeating-conic-gradient(from 3deg at 50% 39%,#64f0e510 0deg 9deg,transparent 9deg 18deg);mask-image:radial-gradient(ellipse 590px 530px at 50% 36%,black 0%,transparent 94%)}
+body:after{background:radial-gradient(circle,#ffca68 1px,transparent 1.6px) 50px 15px/111px 97px,radial-gradient(circle,#fff9bf 1px,transparent 1.55px) 0 0/162px 173px;opacity:.56;mask-image:linear-gradient(black,transparent 88%)}
+[hidden]{display:none!important}
+button,input,summary{font:inherit;color:inherit;touch-action:manipulation}
+button,summary{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;line-height:1.2;font-weight:750;padding:10px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+h2:focus{outline:none}
+input{font-size:16px;user-select:text}
+.library{position:absolute;left:0;top:0}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+main{max-width:486px;margin:auto;padding:9px clamp(14px,4.5vw,24px) 14px;min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;align-items:stretch;flex-direction:column;justify-content:center}
+.topline{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;color:#e2e9fa;font-size:14px;margin-bottom:auto}
+.topline button{padding:6px 1px;display:flex;align-items:center;gap:6px}
+#help span{width:23px;height:23px;border:1.6px solid #bfcae3;border-radius:50%;display:inline-grid;place-items:center;font-weight:800}
+.pin{color:#9de9de;font-size:11px;font-weight:820;letter-spacing:.15em;margin-left:auto}
+#reset:not([hidden]){margin-left:auto}
+#reset:not([hidden])~.pin{display:none}
+header{margin:clamp(0px,1.5vh,16px) auto clamp(13px,2.2vh,22px);width:100%}
+#mascot{display:block;width:min(95%,39vh,362px);margin:0 auto;filter:drop-shadow(0 7px 8px #020b2366)}
+h1{display:flex;align-items:center;justify-content:center;gap:12px;color:#ffde90;font-size:clamp(.78rem,2.5vw,.92rem);text-transform:uppercase;letter-spacing:.19em;text-shadow:0 1px 3px #030c20;margin:2px 0 0;font-weight:900}
+h1:before,h1:after{content:'';flex:1;max-width:45px;height:5px;border-block:1px solid #eeb055}
+.mainarea{width:100%}
+#board{position:relative;margin:0 auto;padding:clamp(13px,4.2vw,19px) clamp(12px,3.5vw,17px);border:2px solid #ffedb0;border-radius:26px;background:linear-gradient(172deg,#fcca6a 1%,#b7541e 21%,#ffd981 40%,#ffecad 53%,#b45219 75%,#ffcb63);box-shadow:0 2px 0 3px #733018,0 6px 0 2px #37182a,0 13px 22px #0007,0 0 17px #fbb1433b,inset 0 1px 1px 1px #ffe290}
+#upper,#lower{height:9px;position:absolute;left:6%;right:6%;background:radial-gradient(circle,#ffffdf 1.8px,#ffd359 2.5px,#b36e31 3px,transparent 4px) 50% 50%/6.6667% 100%;filter:drop-shadow(0 0 4px #fff499)}
+#upper{top:2%}#lower{bottom:2%}
+.wheels{display:flex;gap:4px;padding:5px;border-radius:14px;background:linear-gradient(#3a1826,#653115,#371623);box-shadow:0 2px 0 1px #fff1a1,0 -1px 2px 1px #541d0a}
+.wheels span{display:grid;place-items:center;flex:1 1 0;min-width:0;overflow:hidden;aspect-ratio:1.08;border-radius:8px;box-shadow:inset 0 3px 9px #58211485;background:linear-gradient(#dab689 0%,#fff1cf 19%,#fffcf0 41%,#fff9e7 64%,#edcf9b 89%,#c08a55)}
+.wheels svg{width:88%;height:auto;filter:drop-shadow(0 4px 2px #6d35222e)}
+#board:before,#board:after{content:'';position:absolute;top:50%;width:0;height:0;transform:translateY(-50%);border-block:10px solid transparent;filter:drop-shadow(0 1px 1px #580603);z-index:2}
+#board:before{left:-1px;border-left:17px solid #e63331}
+#board:after{right:-1px;border-right:17px solid #e63331}
+.copyblock{margin:clamp(20px,3.4vh,32px) auto 16px}
+h2{font:800 clamp(1.38rem,5.8vw,1.85rem)/1.16 Georgia,"Times New Roman",serif;margin:0 0 7px;color:#fff6dd;text-shadow:0 2px 3px #010616}
+p{margin:5px 0 12px;color:#d9e5f6}
+#hint{margin:0 auto;text-wrap:balance;font-size:clamp(.94rem,4vw,1.05rem)}
+.primary,.bank,.secondary,.danger{width:100%;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}
+.primary,.bank{font-size:1.22rem;min-height:61px;border:2px solid #ffcd77;background:linear-gradient(#ff6148,#d23222 58%,#bb211a);color:#fff;text-shadow:0 2px 2px #820608;font-weight:900;box-shadow:inset 0 2px 0 #ffab7d,inset 0 -4px 0 #a92111,0 5px 0 #791328,0 7px 0 1px #471324,0 11px 17px #05031380;transition:transform .12s}
+#spin{text-transform:uppercase;letter-spacing:.04em}
+.primary:active,.bank:active{transform:translateY(4px)}
+.primary:disabled,.bank:disabled{cursor:wait}
+.secondary{border:1.5px solid #7390ad80;background:#1b3155;color:#eef6ff;margin-top:16px;font-size:1rem;padding:12px}
+.secondary svg{color:var(--gold);flex:none}
+.danger{color:#ffc2ac;margin-top:10px}
+@media(hover:hover){button:hover{filter:brightness(1.1)}.secondary:hover{border-color:#bfd7f6}.topline button:hover{text-decoration:underline}}
+#tray{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-variant-numeric:tabular-nums;margin-bottom:12px}
+#tray>div{padding:5px 1px;background:#0a1733ab;border-radius:12px;border:1px solid #4b6582;color:#f4f6ff}
+#tray small{font-weight:700;color:#d7e6f5;font-size:.8rem}
+#tray strong{display:block;font-size:1.25rem;line-height:1.24}
+#tray>div:last-child{color:var(--gold)}
+#tray .active{border-color:var(--mint);color:var(--mint);background:#0a414a}
+#actions{display:flex;gap:12px}
+#actions button{flex:1;padding-inline:4px}
+.bank{color:#042f32;background:linear-gradient(#a4ffe3,#4fe3bd);border-color:#ddfff1;text-shadow:none;box-shadow:inset 0 -4px 0 #24b59d,0 5px 0 #0b7569,0 8px 0 #062636}
+footer{padding-top:clamp(20px,3.4vh,38px);margin-top:auto;font-size:.86rem;line-height:1.52;color:#d4e3f9}
+footer strong,footer span{display:block}
+footer strong{color:var(--gold)}
+#memory{font-size:.775rem;color:#b3c9e3;margin-top:3px}
+body[data-page=play] #mascot,body[data-page=finish] #mascot{width:min(68%,28vh,217px)}
+body[data-page=finish] #mascot{width:min(59%,21vh,161px)}
+body[data-page=play] #hint{min-height:2.92em}
+body[data-page=play] #headline{color:var(--gold)}
+.totals{display:flex;align-items:center;justify-content:space-evenly;margin:10px auto 6px;font-weight:750;color:#d2e3ff}
+.totals div{flex:1}
+.totals strong{display:block;font-size:2.1rem;color:var(--gold);line-height:1.17}
+#myTotal{color:var(--mint)}
+#vs{opacity:.75}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.96rem}
+th,td{padding:4px 3px;border-bottom:1px solid #526383}
+th{color:#d0e0f1}th:first-child{text-align:left}
+#ticket{background:#08142dbb;padding:14px 12px 17px;border-radius:19px;border:1px solid #7697ba88;margin:16px auto 3px}
+label{color:var(--gold);font-size:.92rem;font-weight:750}
+input{width:100%;text-align:center;border:1px solid #84a4c1;border-radius:10px;padding:12px 2px;color:#fff;background:#152745;font-family:ui-monospace,Consolas,monospace;letter-spacing:.01em}
+#out{font-size:clamp(1rem,4.4vw,1.23rem);margin:6px 0 3px;background:#0d1e36;border:1px dashed #7c9ba3;font-weight:750}
+#instructions,#copied{font-size:.91rem;line-height:1.4}
+#copy{min-height:48px;font-size:1.06rem}
+#copied:empty,#error:empty{display:none}
+#copied{margin:17px 0 0;color:var(--mint)}
+#storageWarn,#error{color:#ffe8a8;background:#532c24;padding:10px 12px;border-radius:12px;line-height:1.45}
+dialog{margin:auto;width:min(calc(100% - 24px),430px);max-height:calc(100dvh - 38px);background:linear-gradient(159deg,#163d53,#0c1a33 78%);color:#fff9e4;border:2px solid #e6b565;border-radius:23px;text-align:left;padding:0;box-shadow:0 20px 64px #000a;overscroll-behavior:contain}
+.dialogBody{padding:22px clamp(16px,5vw,26px) 27px;position:relative}
+.dialogBody h2{padding-right:35px;margin-bottom:15px;font-size:1.55rem}
+dialog::backdrop{background:#050d25da;backdrop-filter:blur(4px)}
+.close{font:400 29px/1 system-ui;position:absolute;right:6px;top:6px;padding:0;width:44px}
+dialog .primary{margin-top:14px;font-size:1.1rem;min-height:53px}
+dialog input{margin:5px 0}
+dialog small{display:block;color:#b6c8e4;margin-top:15px;text-align:center}
+summary{font-weight:800;padding:10px 0;color:var(--gold)}
+details{border-block:1px solid #58718a;margin:12px auto}
+.list div{display:flex;gap:11px;align-items:center;line-height:1.37;margin-bottom:10px;color:#deebff}
+.list svg{width:42px;height:42px;flex:none;border-radius:9px;padding:3px;background:#fff7dc}
+@keyframes settle{0%{transform:translateY(-85%) scale(.76);opacity:.2}70%{transform:translateY(8%) scale(.98)}100%{transform:none}}
+@keyframes sparkle{0%{filter:brightness(1)}55%{filter:brightness(1.3)}100%{filter:brightness(1)}}
+.roll svg{animation:settle .28s both}
+.roll span:nth-child(2) svg{animation-delay:.08s}
+.roll span:nth-child(3) svg{animation-delay:.16s}
+.win{animation:sparkle .55s ease-out}
+@media(max-height:730px){main{padding-top:2px}header{margin:2px auto 11px}#mascot{width:min(75%,34vh)}.copyblock{margin:20px auto 12px}footer{padding-top:17px}.primary,.bank{min-height:54px}#board{max-width:345px}#tray{margin-bottom:9px}body[data-page=play] #mascot{width:min(55%,24vh)}}
+@media(max-width:355px){.pin{font-size:10px}.topline{font-size:13px}.secondary{font-size:.94rem}.primary,.bank{font-size:1.06rem}.pin{letter-spacing:.06em}footer{font-size:.81rem}}
+@media(max-height:470px) and (orientation:landscape) and (min-width:640px){main{max-width:860px;display:grid;grid-template-columns:35% 1fr;column-gap:20px;align-items:center;padding:0 20px 8px}.topline,footer{grid-column:1/-1}footer{padding-top:13px;display:flex;justify-content:center;flex-wrap:wrap;gap:3px 12px}#memory{margin:0}header{margin:auto}#mascot,body[data-page=play] #mascot,body[data-page=finish] #mascot{width:100%}#board{width:216px;padding:11px 9px}#upper,#lower{height:6px}#tray small{font-size:.75rem}#tray strong{font-size:1rem}.copyblock{margin:10px auto}h2{font-size:1.34rem}#hint{font-size:.92rem}#actions button,.secondary{min-height:46px}#enter{margin-top:12px}h1{letter-spacing:.1em}body[data-page=finish] #summary{padding-top:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-height:810px) and (min-height:731px){header{margin:3px auto 14px}footer{padding-top:21px}}
+@media(max-height:610px) and (orientation:portrait){
+ main{padding-bottom:6px}
+ .topline{margin-bottom:0}
+ #mascot{width:min(66%,32vh)}
+ header{margin:0 auto 6px}
+ #board{max-width:255px;padding-block:12px}
+ .copyblock{margin:16px auto 10px}
+ #hint{font-size:.89rem}
+ footer{padding-top:12px}
+ body[data-page=play] #mascot{width:115px}
+ body[data-page=finish] #mascot{width:105px}
+ .secondary{min-height:46px}
+}
+@media(max-height:470px) and (orientation:landscape) and (min-width:640px){
+ body[data-page=play] #hint{min-height:0}
+ #tray{margin-bottom:7px}
+ #tray>div{padding-block:1px}
+ footer{font-size:.8rem}
+}
+@media(forced-colors:active){button{border:2px solid ButtonText}.wheels span{background:#fff;forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff8c2"/><stop offset=".35" stop-color="#ffcf52"/><stop offset=".69" stop-color="#ea810e"/><stop offset="1" stop-color="#ffd977"/></linearGradient>
+ <linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#fffade"/><stop offset="1" stop-color="#ffe4a2"/></linearGradient>
+ <linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#45567a"/><stop offset=".37" stop-color="#23314d"/><stop offset="1" stop-color="#10182e"/></linearGradient>
+ <radialGradient id="red" cx=".34" cy=".22" r=".82"><stop stop-color="#ff8873"/><stop offset=".28" stop-color="#ff4844"/><stop offset=".78" stop-color="#d70732"/><stop offset="1" stop-color="#850626"/></radialGradient>
+ <linearGradient id="leaf" x2=".8" y2="1"><stop stop-color="#beef63"/><stop offset=".5" stop-color="#49be57"/><stop offset="1" stop-color="#007351"/></linearGradient>
+ <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9fdff"/><stop offset=".48" stop-color="#37cdff"/><stop offset="1" stop-color="#1375c9"/></linearGradient>
+ <path id="spark" d="M0-13 Q1-2 10 0 Q1 1 0 13 Q-1 1-10 0 Q-1-2 0-13" fill="currentColor"/>
+ <g id="ear" stroke-linejoin="round"><path d="M-68 1 Q-76-28-69-66 Q-66-70-59-67 L-18-40Z" fill="url(#fur)" stroke="#0a142d" stroke-width="5"/><path d="M-62-17 Q-66-38-62-56 L-34-34Z" fill="#f88171"/></g>
+ <g id="mitt" stroke="#131b32" stroke-width="4" stroke-linecap="round"><path fill="url(#ivory)" d="M-23 1 Q-24-17-2-17 Q20-19 24-2 C29 16 15 20 9 15 Q0 23-9 16 Q-22 18-23 1Z"/><path d="M-9 15 Q-12 10-10 5 M9 15 Q6 11 8 4" fill="none" stroke-width="2.8"/></g>
+ <path id="F" d="M0 0H46V14H18V24H41V38H18V61H0Z"/>
+ <path id="A" fill-rule="evenodd" d="M0 61L15 0H39L55 61H36L34 51H20L18 61ZM23 38H31L27 15Z"/>
+ <path id="T" d="M0 0H51V16H35V61H16V16H0Z"/>
+ <path id="C" d="M52 21L34 24Q34 13 27 13Q18 13 18 30T27 48Q34 48 35 36L52 39Q50 62 26 62Q0 62 0 30Q0-1 27-1Q49-1 52 21Z"/>
+ <g id="word"><use href="#F" transform="translate(42 129) rotate(-6)"/><use href="#A" transform="translate(89 124) rotate(-4)"/><use href="#T" transform="translate(141 120) rotate(-2)"/><use href="#C" transform="translate(210 118) rotate(2)"/><use href="#A" transform="translate(265 120) rotate(4)"/><use href="#T" transform="translate(315 124) rotate(6)"/></g>
+ <symbol id="crest" viewBox="0 0 410 207">
+  <g color="#ffdb72"><use href="#spark" transform="translate(92 56) scale(.9)"/><use href="#spark" transform="translate(308 38) scale(.7)"/><use href="#spark" transform="translate(63 87) scale(.5)"/><use href="#spark" transform="translate(341 74) scale(1.3)"/></g>
+  <g fill="url(#gold)"><path id="wing" d="M12 106Q76 99 154 82L143 96L67 111L94 111L54 123L74 125L49 139Z"/><use href="#wing" transform="translate(410) scale(-1 1)"/></g>
+  <g transform="translate(205 95)">
+   <circle cy="-9" r="69" fill="#ac5216" stroke="#ffcd63" stroke-width="5"/><circle cy="-9" r="60" stroke="#fff1a0" stroke-dasharray=".1 10.37" stroke-linecap="round" stroke-width="4" fill="none"/>
+   <use href="#ear"/><use href="#ear" transform="scale(-1 1)"/>
+   <path d="M-58 18 Q-80 15-87 1L-76 0L-86-11L-69-13Q-50-56 0-54T69-13L86-11L76 0L87 1Q80 15 58 18Q0 45-58 18" fill="url(#fur)" stroke="#0a142d" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M-67 4 Q-57 0-54-9 Q-27 4-13-14 L0-36L13-14Q27 4 54-9Q57 0 67 4Q0 60-67 4" fill="url(#ivory)"/>
+   <ellipse cx="-32" cy="-16" rx="14" ry="17" fill="#ffd979"/><ellipse cx="-29" cy="-15" rx="7.8" ry="12" fill="#0a1221"/><circle cx="-32" cy="-22" r="4" fill="white"/>
+   <g stroke-linecap="round" fill="none"><path d="M20-13Q34-29 46-14" stroke="#ffdd81" stroke-width="6"/><path d="M-45-36Q-39-42-29-41 M30-39Q39-38 44-33" stroke="#8394b6" stroke-width="3"/>
+   <path d="M-50-1L-99-11M-52 5L-97 8M50-1L99-11M52 5L97 8" stroke="#fff3cf" stroke-width="2.4"/>
+   <path d="M-24 3Q-13 10 0 0Q11 11 25 2Q0 43-24 3" stroke="#301528" fill="#291424" stroke-width="3"/>
+   <path d="M-11 15Q-3 7 11 15Q0 25-11 15" fill="#ff7173"/></g>
+   <path d="M-9-8Q0-12 9-8Q9-3 0 1Q-9-4-9-8" fill="#ed806f" stroke="#32152a" stroke-width="2"/>
+   <g transform="translate(0 -51) rotate(-9)" stroke="#582712" stroke-width="3"><path d="M-27 3L-34-26L-14-15L0-34L14-15L34-26L27 3Q0-4-27 3Z" fill="url(#gold)" stroke-linejoin="round"/><path d="M-28 4Q0-2 28 4" fill="none" stroke="#fff2a0" stroke-width="4"/><path d="M0-20L6-13L0-6L-6-13Z" fill="url(#red)" stroke-width="1"/></g>
+  </g>
+  <g stroke-linejoin="round">
+   <use href="#word" transform="translate(0 6)" fill="#3f1b22" stroke="#0b1023" stroke-width="12"/>
+   <use href="#word" transform="translate(0 5)" fill="#bb4212" stroke="#a3441b" stroke-width="7"/>
+   <use href="#word" fill="url(#gold)" stroke="#6c260e" stroke-width="7"/>
+   <use href="#word" fill="url(#gold)" stroke="#ffef9e" stroke-width="2"/>
+  </g>
+  <use href="#mitt" transform="translate(103 111) rotate(-8) scale(.83)"/><use href="#mitt" transform="translate(307 111) rotate(8) scale(.83)"/>
+ </symbol>
+ <symbol id="cherry" viewBox="0 0 100 100">
+  <path d="M29 65Q61 37 66 10Q85 39 70 71" stroke="#16463b" stroke-width="6" fill="none"/>
+  <path d="M64 15Q35 2 14 32Q43 48 64 15Z" fill="url(#leaf)" stroke="#135a3b" stroke-width="3"/>
+  <path d="M64 15Q49 18 30 27" stroke="#1b7543" stroke-width="3" fill="none"/>
+  <circle cx="30" cy="65" r="22" fill="url(#red)" stroke="#8c1823" stroke-width="3"/>
+  <circle cx="70" cy="69" r="21" fill="url(#red)" stroke="#8c1823" stroke-width="3"/>
+  <path d="M17 61Q19 54 25 54M58 66Q60 60 65 59" stroke="#ffddd4" fill="none" stroke-width="5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="lemon" viewBox="0 0 100 100">
+  <path d="M16 69C16 37 33 25 65 26Q80 17 83 33C96 61 60 87 33 82Q11 92 16 69" fill="url(#gold)" stroke="#ad5f10" stroke-width="3"/>
+  <path d="M18 62Q28 25 71 30Q84 49 58 66Q33 79 18 62Z" fill="#ffdc31"/>
+  <path d="M66 26Q54-1 30 13Q43 35 66 26" fill="url(#leaf)" stroke="#225331" stroke-width="3"/>
+  <path d="M30 52Q40 39 52 39" stroke="#fffac1" fill="none" stroke-width="7" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="bell" viewBox="0 0 100 100">
+  <g stroke="#833c1b" stroke-width="3.3"><circle cx="50" cy="20" r="10" fill="none" stroke-width="6"/>
+  <circle cx="50" cy="77" r="13" fill="url(#red)"/>
+  <path d="M16 67C32 50 14 20 50 20S68 50 84 67Z" fill="url(#gold)"/>
+  <path d="M16 65Q50 58 84 65Q96 74 83 78Q50 82 17 78Q4 74 16 65Z" fill="url(#gold)"/></g>
+  <path d="M36 47Q36 34 44 31" stroke="#fff8bc" stroke-width="6" stroke-linecap="round" fill="none"/>
+ </symbol>
+ <symbol id="melon" viewBox="0 0 100 100">
+  <g transform="rotate(-20 50 50)"><path d="M6 30H94A44 48 0 0 1 6 30" fill="url(#leaf)" stroke="#135d46" stroke-width="3"/>
+  <path d="M14 31H86A36 37 0 0 1 14 31" fill="url(#red)" stroke="#fff4c3" stroke-width="4"/>
+  <path d="M33 45l-2-3M50 54v-4M67 45l2-3" stroke="#391c2a" stroke-width="6" stroke-linecap="round"/></g>
+ </symbol>
+ <symbol id="diamond" viewBox="0 0 100 100">
+  <path d="M25 16H75L95 40L50 89L5 40Z" fill="url(#ice)" stroke="#154680" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M7 40H32L50 86Z" fill="#1876cd"/><path d="M93 40H68L50 86Z" fill="#214ba5"/>
+  <path d="M25 16L32 40L50 16L68 40L75 16M6 40H94M32 40L50 86L68 40" stroke="#ddffff" stroke-width="2.7" fill="none"/>
+  <use href="#spark" color="white" transform="translate(28 33)"/>
+ </symbol>
+ <symbol id="paw" viewBox="0 0 100 100">
+  <g fill="url(#fur)"><ellipse cx="18" cy="46" rx="10" ry="14" transform="rotate(-25 18 46)"/><ellipse cx="38" cy="27" rx="11" ry="15"/><ellipse cx="64" cy="27" rx="11" ry="15"/><ellipse cx="83" cy="46" rx="10" ry="14" transform="rotate(25 83 46)"/>
+  <path d="M23 74Q23 66 36 52Q50 34 64 52Q80 68 77 77Q74 90 50 83Q22 90 23 74"/></g>
+ </symbol>
+</defs></svg>
+
+<main>
+ <div class="topline"><button id="help" aria-haspopup="dialog"><span aria-hidden="true">?</span> Rules</button><div class="pin">CASUAL PLAY</div><button id="reset" aria-haspopup="dialog">Clear game</button></div>
+ <header>
+  <svg id="mascot" viewBox="0 0 410 207" role="img" aria-label="Fat Cat"><use href="#crest"/></svg>
+  <h1><span class="sr">Fat Cat </span>Friend Challenge</h1>
+ </header>
+ <div class="mainarea">
+  <p id="storageWarn" role="alert" hidden></p>
+  <section id="score" hidden aria-label="Your scores">
+    <div id="tray"><div><small>Hand 1</small><strong>–</strong></div><div><small>Hand 2</small><strong>–</strong></div><div><small>Hand 3</small><strong>–</strong></div><div><small>Banked</small><strong>0</strong></div></div>
+  </section>
+  <section id="board" aria-label="Reels">
+    <div id="upper"></div>
+    <div class="wheels" id="wheels" role="img" aria-label="Cherries, bell, diamond">
+      <span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cherry"/></svg></span>
+      <span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bell"/></svg></span>
+      <span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diamond"/></svg></span>
+    </div>
+    <div id="lower"></div>
+  </section>
+  <section id="call">
+    <div class="copyblock">
+     <h2 id="headline" tabindex="-1">Can your friend beat you?</h2>
+     <p id="hint">Play three hands, then send a code.<br>Your friend plays the same reels later.</p>
+    </div>
+    <div id="actions">
+     <button class="primary" id="spin">Spin to start</button>
+     <button class="bank" id="bank" hidden>Bank</button>
+    </div>
+    <button id="enter" class="secondary" aria-haspopup="dialog"><svg width="24" height="20" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3H26V8A3 3 0 0 0 26 14V19H2V14A3 3 0 0 0 2 8Z"/><path d="M17 4V18" stroke-dasharray="3 2"/></svg>Enter a challenge code</button>
+  </section>
+  <section id="summary" hidden>
+    <h2 tabindex="-1" id="verdict"></h2>
+    <div class="totals"><div>You<strong id="myTotal"></strong></div><span id="vs">vs</span><div id="otherHalf">Friend<strong id="theirTotal"></strong></div></div>
+    <table id="breakdown"><thead><tr><th>Hand</th><th>1</th><th>2</th><th>3</th></tr></thead>
+     <tbody><tr id="me"><th>You</th><td></td><td></td><td></td></tr>
+     <tr id="them"><th>Friend</th><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div id="ticket">
+      <label id="labelOut" for="out"></label>
+      <input id="out" readonly spellcheck="false" autocomplete="off" aria-describedby="instructions">
+      <p id="instructions"></p>
+      <button class="primary" id="copy">Copy code</button>
+      <p role="status" id="copied"></p>
+    </div>
+    <button id="compare" class="secondary" aria-haspopup="dialog">Enter their result</button>
+    <button id="restart" class="secondary" aria-haspopup="dialog">New challenge</button>
+  </section>
+  <section id="problem" hidden>
+   <h2>Can’t read this game</h2>
+   <p>The saved game is incomplete or incompatible. Clear this game to start again.</p>
+   <button class="secondary" id="trouble">Clear saved game</button>
+  </section>
+  <div role="status" class="sr" id="spoken"></div>
+ </div>
+ <footer><strong>Asynchronous · Share codes yourself</strong><span>Not live multiplayer, ranked or private.</span><span id="memory">Saved in this browser · No account</span></footer>
+</main>
+
+<dialog id="rules" aria-labelledby="rTitle">
+ <div class="dialogBody">
+  <button class="close" aria-label="Close rules">×</button>
+  <h2 id="rTitle" tabindex="-1" autofocus>How to play</h2>
+  <p><b>Highest total over three hands wins.</b> The first spin of each hand is safe. Bank the points or risk another spin. Three paws wipe this hand unless shielded. At 100 or more you bank automatically. There’s no timer.</p>
+  <details><summary>Symbols and chances</summary>
+   <div class="list">
+    <p>Three different symbols add 10. A pair adds 20. Triples give these bonuses.</p>
+    <div><svg><use href="#cherry"/></svg>Cherries add 60 to 100.</div>
+    <div><svg><use href="#lemon"/></svg>Lemons add 50 and shield one more spin.</div>
+    <div><svg><use href="#bell"/></svg>Bells add 110.</div>
+    <div><svg><use href="#melon"/></svg>Melons add 50, then double the hand.</div>
+    <div><svg><use href="#diamond"/></svg>Diamonds add 1,000. About 1 in 10,000 spins.</div>
+    <div><svg><use href="#paw"/></svg>Paws occur on about 1 in 4 extra spins. A shield turns them into 20 points.</div>
+   </div>
+  </details>
+  <p><b>Play at different times.</b> Finish three hands. Copy the FC1 code and send it yourself. Your friend opens this same game in another browser, taps Enter a challenge code and plays. Both sides get identical reels per hand. Ties stand.</p>
+  <p><b>Compare.</b> Your friend sends the FR1 result back. Tap Enter their result in the original browser. If you lost your saved game, enter your original FC1 and choose the recovery option.</p>
+  <p><b>Casual and public to code holders.</b> Codes carry reel and stopping choices. Anyone can read, replay or remake them. No identity check or ranking. Nothing is sent automatically. Share codes only, never personal information.</p>
+  <p><b>One game at a time.</b> Progress stays in this browser until replaced or cleared, subject to browser storage limits. Use one tab. Clear game removes this game’s local save. Messages and clipboard copies are separate.</p>
+  <button class="secondary dismiss">Got it</button>
+  <small>Fat Cat · Friend Challenge · 1.1</small>
+ </div>
+</dialog>
+<dialog id="inputBox" aria-labelledby="codeTitle">
+ <div class="dialogBody">
+  <button class="close" aria-label="Close code entry">×</button>
+  <h2 id="codeTitle">Enter a code</h2>
+  <p id="codeText"></p>
+  <label for="code" id="codeLabel"></label>
+  <input type="text" id="code" maxlength="128" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" aria-describedby="codeText error">
+  <p id="error" role="alert"></p>
+  <button class="primary" id="submit">Check code</button>
+ </div>
+</dialog>
+<dialog id="acceptBox" aria-labelledby="acceptTitle">
+ <div class="dialogBody">
+  <button class="close" aria-label="Close challenge">×</button>
+  <h2 id="acceptTitle" tabindex="-1" autofocus>Challenge ready</h2>
+  <p>Play three hands. You’ll see your friend’s score at the end. Send your result back yourself.</p>
+  <button id="join" class="primary">Play challenge</button>
+  <button id="recover" class="secondary">I sent this · Recover my score</button>
+ </div>
+</dialog>
+<dialog id="clearBox" aria-labelledby="clearTitle">
+ <div class="dialogBody">
+  <h2 id="clearTitle">Clear this game?</h2>
+  <p>Progress and saved codes in this browser will be removed. Save a copy of any code you still need. Codes already shared will still work.</p>
+  <button autofocus class="secondary dismiss">Keep playing</button>
+  <button class="danger" id="erase">Clear game</button>
+ </div>
+</dialog>
+<noscript>This game needs JavaScript. Open the downloaded HTML file in a browser that allows scripts.</noscript>
+
+<script id="engine">// FC1 / FR1. These rules and the sequence of draws are fixed for code version 1.
+const FC = (() => {
+  'use strict';
+  const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const suits = ['cherry','lemon','bell','melon'];
+  const fail = () => { throw new Error('Invalid play or code.'); };
+  function range(n, min, max) {
+    if (!Number.isInteger(n) || n < min || n > max) fail();
+  }
+
+  // Each hand has its own sequence. Neither banking nor animation changes future rolls.
+  // This deterministic integer shuffle is for a casual game. Anyone can replay it.
+  function draw(seed, index, spin, channel, size) {
+    const step = 1 + index * 64 + spin * 4 + channel;
+    let x = (seed + Math.imul(step, 0x9e3779b9)) >>> 0;
+    x = Math.imul(x ^ (x >>> 16), 0x2d51a6b9);
+    x = Math.imul(x ^ (x >>> 13), 0x8cd572db);
+    x = (x ^ (x >>> 16)) >>> 0;
+    return Math.floor(x * size / 4294967296);
+  }
+
+  function hand(seed, index, count) {
+    range(seed,0,4294967295);
+    range(index,0,2);
+    range(count,0,10);
+    let score = 0, done = false, bust = false, shield = false, gain = 0;
+    let kind = 'idle', tiles = ['cherry','bell','diamond'];
+    for (let spin=0; spin<count; spin++) {
+      if (done) fail();
+      const r = draw(seed,index,spin,0,10000);
+      const detail = draw(seed,index,spin,1,60);
+      const first = spin === 0;
+      if (!first && r < 2500) kind = shield ? 'rescue' : 'paw';
+      else if (r < (first ? 6000 : 7000)) kind = 'mixed';
+      else if (r < (first ? 9200 : 9400)) kind = 'pair';
+      else if (r < (first ? 9520 : 9640)) kind = 'cherry';
+      else if (r < (first ? 9760 : 9820)) kind = 'lemon';
+      else if (r < (first ? 9920 : 9940)) kind = 'bell';
+      else if (r < 9999) kind = 'melon';
+      else kind = 'diamond';
+
+      if (kind === 'mixed' || kind === 'pair') {
+        const bag = suits.slice();
+        const a = bag.splice(detail % 4,1)[0];
+        const b = bag.splice(Math.floor(detail/4) % 3,1)[0];
+        tiles = [a, b, kind === 'pair' ? a : bag[draw(seed,index,spin,2,2)]];
+        const offset = draw(seed,index,spin,3,3);
+        tiles = tiles.slice(offset).concat(tiles.slice(0,offset));
+      } else {
+        tiles = Array(3).fill(kind === 'rescue' ? 'paw' : kind);
+      }
+
+      gain = {mixed:10,pair:20,cherry:60+(detail%5)*10,lemon:50,
+              bell:110,melon:score+100,diamond:1000,paw:-score,rescue:20}[kind];
+      score += gain;
+      bust = kind === 'paw';
+      done = bust || score >= 100;
+      shield = !done && kind === 'lemon';
+    }
+    return {score,done,bust,shield,kind,tiles,gain};
+  }
+
+  function digits(value, width) {
+    let s = '';
+    for (let i=0;i<width;i++) {
+      s = alphabet[value % 32] + s;
+      value = Math.floor(value/32);
+    }
+    if (value !== 0) fail();
+    return s;
+  }
+  function number(s) {
+    let n = 0;
+    for (const ch of s) {
+      const v = alphabet.indexOf(ch);
+      if (v < 0) fail();
+      n = 32*n + v;
+    }
+    return n;
+  }
+
+  // Each decimal digit stores a stop count minus one. Scores are recomputed.
+  function pack(seed, counts) {
+    if (!Array.isArray(counts) || counts.length !== 3) fail();
+    let n = 0;
+    for (let i=0;i<3;i++) {
+      const count = counts[i];
+      range(count,1,10);
+      hand(seed,i,count);
+      n = n*10 + count-1;
+    }
+    return digits(n,2);
+  }
+  function unpack(s) {
+    const n = number(s);
+    range(n,0,999);
+    return [1+Math.floor(n/100), 1+Math.floor(n/10)%10, 1+n%10];
+  }
+  function check(s) {
+    // Typo detection only. This public check does not authenticate a player.
+    let n = 0;
+    for (const ch of s) n = (37*n + ch.charCodeAt(0)) % 1021;
+    return digits(n,2);
+  }
+  function encode(seed, host, guest=null) {
+    range(seed,0,4294967295);
+    const type = guest === null ? 'FC1' : 'FR1';
+    const body = digits(seed,7) + pack(seed,host) + (guest === null ? '' : pack(seed,guest));
+    const all = body + check(type+body);
+    return type + '-' + all.slice(0,4) + '-' + all.slice(4,8) + '-' + all.slice(8);
+  }
+  function decode(code) {
+    if (typeof code !== 'string' || code.length > 128) fail();
+    const clean = code.trim();
+    if (!/^[a-zA-Z0-9-]+$/.test(clean)) fail();
+    const normalized = clean.toUpperCase();
+    const [type,a,b,c,...extra] = normalized.split('-');
+    if (extra.length || !['FC1','FR1'].includes(type) || a?.length!==4 ||
+        b?.length!==4 || c?.length!==(type==='FC1' ? 3 : 5)) fail();
+    const body = (a+b+c).slice(0,-2);
+    if (check(type+body) !== c.slice(-2)) fail();
+    const seed = number(body.slice(0,7));
+    const host = unpack(body.slice(7,9));
+    const guest = type==='FR1' ? unpack(body.slice(9,11)) : null;
+    if (encode(seed,host,guest) !== normalized) fail();
+    return {seed,host,guest};
+  }
+  return Object.freeze({hand,encode,decode});
+})();
+</script>
+<script id="game">(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const text=(id,v)=>{$(id).textContent=v};
+ const show=(id,on)=>{$(id).hidden=!on};
+ const on=(id,cb)=>$(id).addEventListener('click',cb);
+ const KEY='fc-casual-1';
+ let game=null,broken=false,warming=false,matching=false,ready=null;
+ const empty=seed=>({seed,opp:null,plays:[],n:0,result:null});
+ const points=(moves)=>moves.map((n,i)=>FC.hand(game.seed,i,n).score);
+ const sum=a=>a.reduce((v,n)=>v+n,0);
+ const names={mixed:'Mixed',pair:'Pair',cherry:'Cherries',lemon:'Lemons',bell:'Bells',diamond:'Diamonds',melon:'Melons',paw:'Three paws',rescue:'Shield save'};
+ const symbols={cherry:'cherries',lemon:'lemon',melon:'melon',bell:'bell',diamond:'diamond',paw:'paw'};
+ function readState(raw){
+   if(raw===null)return null;
+   if(raw.length>260)throw Error();
+   const s=JSON.parse(raw);
+   if(!s||typeof s!=='object'||Object.keys(s).sort().join(',')!=='n,opp,plays,result,seed')throw Error();
+   if(!Array.isArray(s.plays)||s.plays.length>3)throw Error();
+   FC.hand(s.seed,0,0);
+   for(const [i,n] of s.plays.entries()){
+     if(!n)throw Error();
+     FC.hand(s.seed,i,n);
+   }
+   if(s.plays.length===3){if(s.n!==0)throw Error()}
+   else FC.hand(s.seed,s.plays.length,s.n);
+   if(s.opp!==null)FC.encode(s.seed,s.opp);
+   if(s.result!==null){
+     if(s.opp!==null||s.plays.length!==3)throw Error();
+     FC.encode(s.seed,s.plays,s.result);
+   }
+   return s;
+ }
+ function warn(message){
+   text('storageWarn',message);show('storageWarn',!!message);
+   text('memory',message?'Local save unavailable · Keep a copy of your code':'Saved in this browser · No account');
+ }
+ function load(){
+   let raw;
+   try{raw=localStorage.getItem(KEY)}
+   catch{warn('Temporary game. Reloading or closing this tab can lose progress.');return}
+   try{game=readState(raw);broken=false}
+   catch{broken=true;game=null}
+ }
+ function save(){
+   try{
+     if(game)localStorage.setItem(KEY,JSON.stringify(game));
+     else localStorage.removeItem(KEY);
+     warn('');
+   }catch{
+     warn(game?'Progress is temporary. Reloading can lose it or restore an older game. Keep your code.':'The game was cleared on screen. Browser storage is unavailable, so an older save may remain.');
+   }
+ }
+ function say(message){text('spoken',message)}
+ function modal(id){$(id).showModal()}
+ function scores(){
+   const complete=points(game.plays);
+   const k=complete.length;
+   const h=FC.hand(game.seed,k,game.n);
+   for(const [i,el] of Array.from($('tray').children).entries()){
+     el.classList.toggle('active',k===i);
+     if(k===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+     el.lastElementChild.textContent=i===3?sum(complete):i<k?complete[i]:i===k?h.score:'–';
+   }
+   const label=h.tiles.map(t=>symbols[t]).join(', ');
+   $('wheels').setAttribute('aria-label',game.n?label:'Reels ready');
+   $('wheels').querySelectorAll('use').forEach((el,i)=>el.setAttribute('href','#'+h.tiles[i]));
+   let line,detail,button;
+   show('bank',!!game.n&&!h.done);
+   if(!game.n){
+     line=k?'Hand '+(k+1)+' of 3':'Your turn';
+     detail=(k?'You scored '+complete[k-1]+' on hand '+k+'. Your banked total is '+sum(complete)+'. ':'Same reels as your friend. ')+'First spin is safe.';
+     button='Spin hand '+(k+1);
+   }else{
+     line=h.bust?'Three paws!':names[h.kind]+'  +'+h.gain;
+     if(h.done){
+       detail=h.bust?'This hand scores zero. Earlier hands are safe.':h.score+' points! This hand banks automatically.';
+       button=k===2?'See score':'Next hand';
+     }else{
+       detail=h.shield?'Shield on. Paws add 20 on your next spin.':'Bank '+h.score+' or risk it. About 1 in 4 extra spins bust.';
+       button='Risk it';
+       text('bank','Bank '+h.score);
+     }
+   }
+   text('headline',line);text('hint',detail);text('spin',button);
+   if(!game.n&&k)say(line+'. '+detail);
+   else say('Hand '+(k+1)+' of 3. '+(game.n?label+'. ':'')+line+'. '+detail+' Banked total '+sum(complete)+'.');
+ }
+ function finish(){
+   const guest=game.opp!==null,opponent=game.opp||game.result;
+   const own=points(game.plays);
+   const vs=opponent?points(opponent):null;
+   const total=sum(own),other=vs?sum(vs):0;
+   const verdict=!vs?'Your score is in!':total===other?'It’s a tie!':total>other?'You win!':'Your friend wins!';
+   text('verdict',verdict);text('myTotal',total);text('theirTotal',vs?other:'');
+   for(const id of ['them','otherHalf','vs'])show(id,!!vs);
+   $('me').querySelectorAll('td').forEach((el,i)=>el.textContent=own[i]);
+   $('them').querySelectorAll('td').forEach((el,i)=>el.textContent=vs?vs[i]:'');
+   show('compare',!vs);show('restart',!!vs);show('ticket',guest||!vs);
+   $('out').value=guest?FC.encode(game.seed,game.opp,game.plays):!vs?FC.encode(game.seed,game.plays):'';
+   text('labelOut',guest?'Result code · FR1':'Challenge code · FC1');
+   text('instructions',guest?'Send this code back so your friend can compare scores.':'Send this to a friend with the same game. Keep this code until their result comes back.');
+   text('copy',guest?'Copy result code':'Copy challenge code');
+   text('copied','');
+   say(verdict+' You scored '+total+'. '+(vs?'Your friend scored '+other+'. ':'')+(guest||!vs?$('instructions').textContent:''));
+ }
+ function render(){
+   const place=broken?'error':!game?'home':game.plays.length===3?'finish':'play';
+   document.body.dataset.page=place;
+   show('reset',place!=='home');
+   show('problem',broken);show('score',place==='play');show('summary',place==='finish');
+   for(const id of ['board','call'])show(id,place==='play'||place==='home');
+   show('enter',place==='home');show('bank',false);
+   $('wheels').classList.remove('roll');$('board').classList.remove('win');
+   if(place!=='finish'){$('out').value='';text('copied','')}
+   if(place==='play')scores();
+   if(place==='finish')finish();
+   if(place==='home'){
+     text('headline','Can your friend beat you?');
+     text('hint','Play three hands, then send a code. Your friend plays the same reels later.');
+     text('spin','Spin to start');
+     $('wheels').querySelectorAll('use').forEach((el,i)=>el.setAttribute('href','#'+['cherry','bell','diamond'][i]));
+     $('wheels').setAttribute('aria-label','Cherries, bell, diamond');
+   }
+ }
+ function commit(){save();render()}
+ function complete(){
+   game.plays.push(game.n);game.n=0;
+   commit();
+   if(game.plays.length===3)$('verdict').focus();else $('spin').focus({preventScroll:true});
+ }
+ function advance(){
+   if(broken||warming||document.querySelector('dialog[open]'))return;
+   if(!game){
+     const a=new Uint32Array(1);
+     crypto.getRandomValues(a);game=empty(a[0]);
+   }
+   if(game.plays.length>=3)return;
+   if(FC.hand(game.seed,game.plays.length,game.n).done){complete();return}
+   game.n++;
+   const h=FC.hand(game.seed,game.plays.length,game.n);
+   commit();
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   if(!reduced){
+     void $('wheels').offsetWidth;
+     $('wheels').classList.add('roll');
+     if(h.gain>=50)$('board').classList.add('win');
+   }
+   warming=true;
+   for(const id of ['spin','bank'])$(id).setAttribute('aria-disabled','true');
+   setTimeout(()=>{
+     warming=false;
+     for(const id of ['spin','bank'])$(id).removeAttribute('aria-disabled');
+   },reduced?160:455);
+ }
+ on('spin',advance);
+ on('bank',()=>{
+   if(warming||broken||!game||game.plays.length>=3||!game.n||FC.hand(game.seed,game.plays.length,game.n).done)return;
+   complete();
+ });
+ function promptCode(result){
+   matching=result;
+   text('codeTitle',result?'Enter their result':'Play a friend');
+   text('codeText',result?'Paste the FR1 code your friend sent back for this challenge.':'Paste an FC1 code. Only enter a game code, never personal details.');
+   text('codeLabel',result?'Result code':'Challenge code');
+   text('submit',result?'Compare scores':'Check challenge');
+   $('code').placeholder=result?'FR1-XXXX-XXXX-XXXXX':'FC1-XXXX-XXXX-XXX';
+   $('code').value='';text('error','');$('code').removeAttribute('aria-invalid');
+   modal('inputBox');$('code').focus();
+ }
+ function reject(message){
+   text('error',message);$('code').setAttribute('aria-invalid','true');$('code').focus();$('code').select();
+ }
+ function check(){
+   let decoded;
+   try{decoded=FC.decode($('code').value)}
+   catch{return reject('Code not recognized. Check the letters, digits and dashes, then try again.')}
+   if(matching){
+     if(!decoded.guest)return reject('That’s a challenge. Ask for the FR1 result code.');
+     if(!game||game.opp||game.result||game.plays.length!==3||game.seed!==decoded.seed||game.plays.some((v,i)=>v!==decoded.host[i]))return reject('This result belongs to a different challenge. Your score is unchanged.');
+     game.result=decoded.guest;
+     $('inputBox').close();
+     commit();$('verdict').focus();
+   }else{
+     if(decoded.guest)return reject('This is a result. Open your original FC1 code first, then recover your score.');
+     ready=decoded;$('inputBox').close();modal('acceptBox');
+   }
+ }
+ function take(recover){
+   if(!ready||game||broken)return;
+   game=empty(ready.seed);
+   if(recover)game.plays=ready.host;
+   else game.opp=ready.host;
+   ready=null;$('acceptBox').close();commit();
+   if(recover)$('verdict').focus();else $('spin').focus();
+ }
+ on('enter',()=>promptCode(false));on('compare',()=>promptCode(true));
+ on('submit',check);
+ $('code').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat&&!e.isComposing){e.preventDefault();check()}});
+ $('inputBox').addEventListener('close',()=>{$('code').value='';text('error','')});
+ $('acceptBox').addEventListener('close',()=>{ready=null});
+ on('join',()=>take(false));on('recover',()=>take(true));
+ on('help',()=>modal('rules'));
+ for(const b of document.querySelectorAll('.close,.dismiss'))b.addEventListener('click',()=>b.closest('dialog').close());
+ for(const id of ['reset','restart','trouble'])on(id,()=>modal('clearBox'));
+ on('erase',()=>{
+   $('clearBox').close();game=null;broken=false;ready=null;
+   $('code').value='';$('out').value='';text('spoken','');
+   for(const id of ['me','them'])$(id).querySelectorAll('td').forEach(el=>el.textContent='');
+   for(const id of ['myTotal','theirTotal','verdict','copied'])text(id,'');
+   commit();$('spin').focus();
+ });
+ on('out',()=>$('out').select());
+ on('copy',async()=>{
+   const v=$('out').value;
+   if(!v)return;
+   try{
+     await navigator.clipboard.writeText(v);
+     if($('out').value===v)text('copied','Copied. Paste it into your own message.');
+   }catch{
+     if($('out').value!==v)return;
+     $('out').focus();$('out').select();
+     text('copied','Code selected. Use your device’s Copy command.');
+   }
+ });
+ window.addEventListener('storage',e=>{
+   if(e.key!==KEY&&e.key!==null)return;
+   for(const d of document.querySelectorAll('dialog[open]'))d.close();
+   ready=null;load();render();say('Game updated in another tab.');
+ });
+ window.addEventListener('pagehide',()=>{$('code').value=''});
+ load();render();
+})();
+</script>
+</body></html>
